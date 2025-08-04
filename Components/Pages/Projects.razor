@@ -1,0 +1,52 @@
+﻿@page "/projects"
+@inject ProjectService ProjectService
+@using BlazorApp1.Models
+<h3>Projects</h3>
+
+@if (projects == null)
+{
+    <p><em>Loading projects...</em></p>
+}
+else if (!projects.Any())
+{
+    <p>No projects found. <a href="/create-project">Create a new project</a>.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var project in projects)
+            {
+                <tr>
+                    <td>@project.Id</td>
+                    <td>@project.Name</td>
+                    <td>@project.Description</td>
+                    <td>@project.Status</td>
+                    <td>
+                        <a href="/projectview/@project.Id" class="btn btn-info btn-sm">View</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a href="/create-project" class="btn btn-primary">Create New Project</a>
+
+@code {
+    private List<Project> projects;
+
+    protected override async Task OnInitializedAsync()
+    {
+        projects = await ProjectService.GetProjectsAsync();
+    }
+}
